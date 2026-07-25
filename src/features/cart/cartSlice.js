@@ -38,6 +38,9 @@ const cartSlice = createSlice({
 
       item.quantity--; // Decrease quantity
       item.totalPrice = item.quantity * item.unitPrice; // Calculate total price
+
+      //if quantity less than 0, then delete the item from the cart
+      if (item.quantity === 0) cartSlice.caseReducers.deleteItem(state, action);
     },
     clearCart(state) {
       state.cart = [];

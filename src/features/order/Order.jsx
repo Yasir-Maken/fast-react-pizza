@@ -36,7 +36,9 @@ function Order() {
               Priority
             </span>
           )}
-          <span className="rounded-full bg-green-500 px-3 py-1 text-sm uppercase tracking-wide text-green-50">
+          <span
+            className={`rounded-full ${status === 'preparing' ? 'bg-orange-500 text-orange-100' : 'bg-green-500'} px-3 py-1 text-sm uppercase tracking-wide text-green-50`}
+          >
             {status} order
           </span>
         </div>

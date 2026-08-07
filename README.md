@@ -1,32 +1,58 @@
 # 🍕 Fast React Pizza Co.
 
-A fast, lightweight pizza ordering application built with React, modern routing, state management, and utility-first styling. Built as part of Jonas Schmedtmann's Ultimate React Course.
+A feature-rich, responsive web application for ordering pizza on the fly. Built as part of Jonas Schmedtmann's Ultimate React Course to master modern React routing, state management, and real-world API integration.
+
+🔗 **[Live Demo](https://Yasir-Maken.github.io/fast-react-pizza)**
 
 ---
 
-## 🚀 Key Features & Highlights
+## 🛠 Tech Stack
 
-- **Dynamic Menu Loading:** Fetches live menu data asynchronously via custom REST API endpoints.
-- **Frictionless User Onboarding:** Guest-first approach requiring no authentication—users simply enter their name to start ordering.
-- **Global State Cart:** Seamless cart operations (add, remove, update quantities, dynamic totals) powered by Redux Toolkit.
-- **Smart Checkout & Geolocation:** Order creation with automatic geolocation API integration to autofill delivery addresses.
-- **Priority Handling:** Optional priority markup (20% dynamic calculations) applied during checkout or updated on existing orders.
-- **Order Tracking & Mutation:** Real-time lookup by unique order ID with server mutation capabilities using modern React Router actions/loaders.
+- **Frontend:** React, React Router (Data API)
+- **State Management:** Redux Toolkit, Async Thunks
+- **Styling:** Tailwind CSS
+- **Build Tool:** Vite
 
 ---
 
-## 🛠 Tech Stack & Concepts Applied
+## 🚀 Key Learnings & Engineering Concepts
 
-- **React (Vite):** Functional components, custom hooks, and declarative UI practices.
-- **React Router v6+ (Data APIs):** Integrated `loaders` for fetching data, `actions` for handling form submissions/mutations, and page navigation handling.
-- **Redux Toolkit (RTK):** Centralized global state management using slice architecture for user profiles and cart state operations.
-- **Tailwind CSS:** Responsive layouts, mobile-first design, custom form styling, and utility classes.
+Through building this application, I deepened my knowledge in modern React architecture, API integration, and hybrid state management:
+
+### 1. Modern React Router (v6.4+) Data API
+
+- **Loaders & Actions:** Handled data fetching (`loader`) and form submissions (`action`) directly inside route configurations, eliminating boilerplate `useEffect` data fetching patterns.
+- **Non-Navigation Data Updates (`useFetcher`):** Implemented `useFetcher` to mutate server-side order data (e.g., updating order priority to +20%) directly on the order status page without triggering a page navigation or route change.
+
+### 2. State Management Strategy
+
+- **Global UI State (Redux Toolkit):** Managed local application state like the user profile and shopping cart slice (adding, removing, and dynamic price calculations).
+- **Remote/Server State:** Separated server data (menu items, persistent order responses) from global client state using router loaders and form actions.
+- **Async Thunks:** Integrated browser Geolocation API into Redux thunks to automatically convert GPS coordinates into real reverse-geocoded addresses.
+
+### 3. Application Architecture & UI
+
+- **Feature-Based Structure:** Organized files by feature domains (`cart`, `menu`, `order`, `user`) for better maintainability and scale.
+- **Tailwind CSS Utility-First Styling:** Designed a mobile-first, modern UI using custom Tailwind utilities, flexbox, grid, and layout states.
 
 ---
 
-## 🧠 Key Takeaways & Learned Skills
+## ✨ Features Implemented
 
-- **Feature-Based Folder Architecture:** Structuring applications by features (`menu`, `cart`, `order`, `user`) rather than technical types for better scalability.
-- **Decoupled API Routing:** Leveraging React Router's data fetching layer to handle loading and submission states seamlessly without redundant `useEffect` hooks.
-- **Redux Slice Pattern:** Organizing global app state cleanly using createSlice, selectors, and dispatched actions.
-- **Geolocation Integration:** Fetching browser API coordinates and reverse-geocoding into human-readable street addresses.
+- **Dynamic Menu:** Menu items dynamically fetched from a REST API.
+- **Cart Management:** Full cart capabilities (add/remove items, quantity adjusters, dynamic totals).
+- **Checkout & Validation:** Order submission requiring user metadata (name, phone, address) sent via POST request.
+- **GPS Location Detection:** Auto-fill user delivery address using native Geolocation.
+- **Priority Orders:** Mark orders as priority (+20% fee) during checkout **or after the order has already been placed**.
+- **Order Tracking:** Unique order ID generation and lookup system with real-time status display.
+- **No Authentication Required:** Frictionless flow designed for guest checkouts with pay-on-delivery.
+
+---
+
+## ⚙️ Setup & Local Development
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Yasir-Maken/fast-react-pizza.git](https://github.com/Yasir-Maken/fast-react-pizza.git)
+   cd fast-react-pizza
+   ```
